@@ -1,0 +1,162 @@
+/* Variables para colores Neón */
+:root {
+    --neon-red: #FF3131; /* Un rojo neón brillante */
+    --neon-glow: 0 0 5px var(--neon-red), 0 0 10px var(--neon-red), 0 0 20px rgba(255, 49, 49, 0.7);
+    --dark-bg: #111; /* Negro casi absoluto para el fondo de la página */
+    --modal-bg: #333333; /* Fondo Gris Oscuro para el modal */
+    --modal-text: #F0F0F0; /* Texto claro para el modal */
+}
+
+/* Estilos Globales/Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
+}
+
+body {
+    background-color: var(--dark-bg);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    color: white; 
+    position: relative;
+}
+
+/* --- ESTILOS DEL MODAL (VENTANA GRIS OSCURO) --- */
+.modal {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 0.4rem;
+    width: 450px;
+    padding: 1.3rem;
+    min-height: 250px;
+    position: fixed; 
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%); 
+    
+    background-color: var(--modal-bg); 
+    
+    border: 1px solid var(--neon-red); 
+    border-radius: 15px;
+    
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.5); 
+    
+    color: var(--modal-text); 
+    z-index: 1000;
+}
+
+.modal .flex {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+/* CAMBIO: Estilo para la IMAGEN de Perfil (Circular, sin borde rojo) */
+.modal img {
+    border-radius: 50%; /* Sigue siendo circular */
+    border: none; /* ¡Eliminado el borde rojo! */
+    box-shadow: none; /* ¡Eliminada la sombra roja! */
+    object-fit: cover; 
+}
+
+.modal input {
+    padding: 0.7rem 1rem;
+    border: 1px solid var(--neon-red);
+    border-radius: 5px;
+    font-size: 0.9em;
+    background-color: #444; 
+    color: white; 
+    box-shadow: none;
+}
+
+.modal input:focus {
+    outline: none;
+    border-color: var(--neon-red);
+    box-shadow: 0 0 5px var(--neon-red);
+}
+
+.modal h3 {
+    color: var(--neon-red); 
+    text-shadow: 0 0 2px var(--neon-red);
+}
+
+.modal p {
+    font-size: 0.9rem;
+    color: #bbb; 
+    margin: 0.4rem 0 0.2rem;
+}
+
+/* --- ESTILOS DE BOTONES --- */
+button {
+    cursor: pointer;
+    border: none;
+    font-weight: 600;
+    transition: all 0.3s;
+}
+
+.btn {
+    display: inline-block;
+    padding: 0.8rem 1.4rem;
+    font-weight: 700;
+    background-color: var(--neon-red); 
+    color: var(--dark-bg); 
+    border-radius: 5px;
+    text-align: center;
+    font-size: 1em;
+}
+
+.btn:hover {
+    opacity: 0.9;
+    transform: scale(1.0); 
+}
+
+/* Botón de Abrir Modal (Neón Rojo) */
+.btn-open {
+    position: absolute;
+    bottom: 150px;
+    background-color: var(--neon-red);
+    color: white; 
+    box-shadow: var(--neon-glow); 
+}
+
+.btn-open:hover {
+    box-shadow: 0 0 10px var(--neon-red), 0 0 30px rgba(255, 49, 49, 0.8);
+    transform: scale(1.02);
+}
+
+.btn-close {
+    transform: translate(10px, -20px);
+    padding: 0.5rem 0.7rem;
+    background: #444;
+    color: var(--neon-red);
+    border-radius: 50%;
+    border: 1px solid var(--neon-red);
+}
+
+.btn-close:hover {
+    background: #666;
+    box-shadow: 0 0 5px var(--neon-red);
+}
+
+/* --- CONTROL DE VISIBILIDAD --- */
+.hidden {
+    display: none;
+}
+
+/* --- ESTILO PARA EL OVERLAY (FONDO OSCURO Y BORROSO) --- */
+.overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.85); 
+    backdrop-filter: blur(5px); 
+    z-index: 500; 
+}

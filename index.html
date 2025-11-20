@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Venta Modal</title>
+    <link rel="stylesheet" href="style.css"> 
+</head>
+<body>
+
+    <section class="modal hidden">
+        <div class="flex">
+            <img src="img/usuario.jpg" width="50px" height="50px" alt="usuario"/> 
+            <button class="btn-close">X</button>
+        </div>
+
+        <div>
+            <h3>Mantente en Contacto</h3>
+            <p>
+                Suscríbete para recibir actualizaciones, noticias y contenido 
+                exclusivo directamente en tu correo
+            </p>
+            
+            <input type="email" id="email" placeholder="tucorreo@gmail.com" />
+            <button class="btn">Suscribirse</button>
+        </div>
+    </section>
+
+    <div class="overlay hidden"></div>
+
+    <button class="btn btn-open">Abrir Modal</button>
+
+    <script src="script.js"></script> 
+
+</body>
+</html>
